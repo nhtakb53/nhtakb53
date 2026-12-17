@@ -226,10 +226,8 @@ def dalkong_strain_body():
 # ---------------------------------------------------------------- 언니
 
 SKIN = "#fbe0cc"
-SKIN_SH = "#f1c6ab"
 HAIR = "#7b4a2e"
 HAIR_HI = "#a0673f"
-HAIR_SH = "#5e3621"
 CARDI = "#f0d09a"
 CARDI_SH = "#dcb173"
 SHIRT = "#ffffff"

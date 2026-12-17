@@ -137,7 +137,7 @@ def feet(fill=CREAM, which=(-1, 1)):
     return out
 
 
-def kong(uid, eyes="blank", mouth_kind="w", look=(0, 0), arms=None, feet_svg=None, tail=True,
+def kong(uid, eyes="blank", mouth_kind="w", look=(0, 0), look_r=None, arms=None, feet_svg=None, tail=True,
          ear_fill=CREAM, ear_in=EAR_IN, costume="", head="", mid="", front="", back="", blush=True, extra_face=""):
     """콩 몸 달콩이. 원점은 몸 가운데, 귀 끝 y=-49, 발 아래 y=36."""
     out = back
@@ -154,7 +154,7 @@ def kong(uid, eyes="blank", mouth_kind="w", look=(0, 0), arms=None, feet_svg=Non
             + costume)
     out += G(body, extra=f' clip-path="url(#{clip})"') + P(BODY, w=2.6)
     out += P(MUZZLE, CREAM_HI, stroke=None)
-    out += eye(-EYE_X, eyes, look) + eye(EYE_X, eyes, look)
+    out += eye(-EYE_X, eyes, look) + eye(EYE_X, eyes, look if look_r is None else look_r)
     if blush:
         out += (E(-21, -2, 4, 2.4, BLUSH, stroke=None, extra=' opacity=".7"')
                 + E(21, -2, 4, 2.4, BLUSH, stroke=None, extra=' opacity=".7"'))
@@ -390,7 +390,7 @@ def badge_svg(label, art, bg=""):
             f'role="img" aria-label="{label}">{bg}{art}</svg>\n')
 
 
-def rasterize(label, art, out_png):
+def rasterize(label, art, out_png, out_px=OUT_PX):
     """흰 바탕과 검은 바탕에 한 번씩 그려 알파를 되살린다: a = 1 - (흰 - 검) / 255."""
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -404,7 +404,7 @@ def rasterize(label, art, out_png):
         alpha = np.clip(1 - (w - k).mean(axis=2) / 255, 0, 1)
         rgb = np.where(alpha[..., None] > 1e-3, k / np.maximum(alpha[..., None], 1e-3), 0)
         rgba = np.dstack([np.clip(rgb, 0, 255), alpha * 255]).round().astype(np.uint8)
-        Image.fromarray(rgba, "RGBA").resize((OUT_PX, OUT_PX), Image.LANCZOS).save(out_png, optimize=True)
+        Image.fromarray(rgba, "RGBA").resize((out_px, out_px), Image.LANCZOS).save(out_png, optimize=True)
 
 
 def main():

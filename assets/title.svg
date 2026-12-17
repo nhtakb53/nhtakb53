@@ -20,7 +20,6 @@
   .pulse { transform-box: fill-box; transform-origin: center; animation: pulse .9s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.12) rotate(4deg); } }
   .small { font: 700 12px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #ffb6f0; }
-  .bub { font: 800 13px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #2b1d16; }
   .zz { font: 900 15px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #8f7dff; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; }
   .guard { animation: guard 2.2s ease-in-out infinite; }
   @keyframes guard { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.012); } }
